@@ -63,3 +63,5 @@ output,code{color:#83e5cc}
 .readouts output{font-size:clamp(17px,1.65vw,23px);display:block;margin-top:5px}
 #reset{font-weight:bold}
 @media(max-width:450px){.tabs{margin:10px 6px 0;gap:0}.tabs button{font-size:13px}.fighead{padding:12px}.fighead small{font-size:12px}.readouts{font-size:12px}.controls{padding:5%}}
+
+@media(max-width:360px){h1{font-size:39px}}

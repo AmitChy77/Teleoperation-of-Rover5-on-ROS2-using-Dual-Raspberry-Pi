@@ -1,6 +1,6 @@
 # ROS 2 Rover5 Teleoperation
 
-[Interactive drive simulator](https://amitchy77.github.io/Teleoperation-of-Rover5-on-ROS2-using-Dual-Raspberry-Pi/) · [Hardware demo](https://youtu.be/FQSc3KhBokg) · [Motor and camera pan control](project/motor_control.py)
+[Interactive drive simulator](https://amitchy77.github.io/Teleoperation-of-Rover5-on-ROS2-using-Dual-Raspberry-Pi/) · [Download interactive HTML](https://github.com/AmitChy77/Teleoperation-of-Rover5-on-ROS2-using-Dual-Raspberry-Pi/raw/refs/heads/main/index.html) · [Hardware demo](https://youtu.be/FQSc3KhBokg) · [Motor and camera pan control](project/motor_control.py)
 
 ## Overview
 
