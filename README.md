@@ -1,5 +1,7 @@
 # ROS 2 Rover5 Teleoperation
 
+[Interactive drive simulator](https://amitchy77.github.io/Teleoperation-of-Rover5-on-ROS2-using-Dual-Raspberry-Pi/) · [Hardware demo](https://youtu.be/FQSc3KhBokg) · [Motor and camera pan control](project/motor_control.py)
+
 ## Overview
 
 A ROS 2-based teleoperation robot using a Rover5 2-motor chassis and two Raspberry Pis. A PS4 controller connected to the base station Pi drives the robot and rotates a servo-mounted camera, while the robot Pi streams live video back to the operator. The system uses ROS 2 Jazzy, `joy`, `teleop_twist_joy`, and custom motor/servo nodes for differential drive control, camera panning, and real-time video streaming over Wi-Fi using `ROS_DOMAIN_ID`.
@@ -21,7 +23,7 @@ A ROS 2-based teleoperation robot using a Rover5 2-motor chassis and two Raspber
 * **Input:** PS4 DualShock Controller
 * **Vision:** USB Camera
 * **Actuation:** Servo motor (SG90) for camera pan
-* **Driver:** Motor driver (TB6612FNG / L298N)
+* **Driver:** Motor driver (DRV8833 in the default motor node, TB6612 in the alternate implementation)
 * **Power:** Battery pack
 
 ## Software Stack
@@ -54,10 +56,10 @@ mkdir -p ~/ros2_ws/src
 
 ```bash
 cd ~/ros2_ws/src
-git clone https://github.com/AmitChy77/project.git
+git clone https://github.com/AmitChy77/Teleoperation-of-Rover5-on-ROS2-using-Dual-Raspberry-Pi.git project
 ```
 
-Install dependencies (optional but recommended):
+With ROS 2 Jazzy, colcon, OpenCV, cv_bridge, RViz and lgpio installed, add the optional keyboard controller if needed:
 
 ```bash
 sudo apt update
@@ -91,7 +93,9 @@ You can launch the full system or run individual nodes using the commands below.
 
 #### OPTION A: Launch Full System (Recommended)
 
-Starts motors, camera, servo, and RViz together:
+Starts the combined motor and servo node, camera publisher and RViz. Adjust the absolute RViz configuration path in the launch file to your workspace. The PS4 command publisher runs separately.
+
+The default controller expects normalized drive inputs on `/cmd_vel` and a camera angle in degrees on `/camera_servo`. The camera publisher sends images on `/camera/image_raw` using a 5 Hz timer. The current drive node does not implement a command timeout.
 
 ```bash
 ros2 launch project robot_with_camera.launch.py
@@ -113,11 +117,7 @@ Run the motor controller (subscribes to `/cmd_vel`):
 ros2 run project motor_control
 ```
 
-Run the servo controller:
-
-```bash
-ros2 run project servo_control
-```
+The default node already controls the camera servo. The separately registered `servo_control` executable is an alternate combined driver for a different motor board. Do not run both against the same GPIO pins.
 
 ---
 
@@ -140,3 +140,4 @@ ros2 run project livestream
 ```bash
 ros2 run project motor_control
 ```
+
